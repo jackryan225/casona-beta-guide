@@ -1,0 +1,295 @@
+<title>Casona Beta</title>
+<style>
+  :root{
+    --ink:#232220; --ink-deep:#101d30; --navy:#213a5c; --navy-2:#2e5a88;
+    --paper:#f8f7f3; --paper-alt:#f4efe4; --hairline:#e6e1d8;
+    --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:'ui-monospace',SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  .wrap{
+    background:
+      repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(33,58,92,.028) 39px,rgba(33,58,92,.028) 40px),
+      repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(33,58,92,.028) 39px,rgba(33,58,92,.028) 40px),
+      var(--paper);
+    color:var(--ink); font-family:var(--font-body); line-height:1.62; font-size:16px;
+    padding:clamp(12px,4vw,44px); min-height:100%; -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:840px;margin:0 auto;background:var(--paper);border:1px solid var(--navy);position:relative;}
+  .sheet::before,.sheet::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--navy);}
+  .sheet::before{top:8px;left:8px;border-right:none;border-bottom:none;}
+  .sheet::after{bottom:8px;right:8px;border-left:none;border-top:none;}
+
+  /* progress */
+  .progress{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+    background:var(--navy);color:var(--paper);padding:8px clamp(18px,5vw,36px);
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;}
+  .progress .bar{flex:1;height:3px;background:rgba(248,247,243,.22);border-radius:2px;overflow:hidden;}
+  .progress .bar i{display:block;height:100%;width:0;background:var(--paper);transition:width 300ms ease;}
+  .progress .pct{font-variant-numeric:tabular-nums;}
+
+  /* header lockup */
+  .masthead{background:var(--paper-alt);border-bottom:1px solid var(--navy);
+    padding:clamp(26px,5vw,40px) 20px clamp(16px,3vw,22px);text-align:center;}
+  .lockup{width:min(220px,54vw);height:auto;display:block;margin:0 auto;}
+  .meta{margin-top:16px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--navy-2);display:flex;gap:12px;justify-content:center;
+    flex-wrap:wrap;}
+  .meta span{white-space:nowrap;}
+  .meta .dot{opacity:.4;}
+
+  /* hero */
+  .hero{padding:clamp(26px,5vw,44px) clamp(20px,5vw,40px);border-bottom:1px solid var(--navy);}
+  .thesis{font-family:var(--font-display);font-weight:400;color:var(--navy);
+    font-size:clamp(26px,5vw,42px);line-height:1.1;letter-spacing:-.005em;margin:0;text-wrap:balance;}
+  .thesis em{font-style:italic;color:var(--navy-2);}
+  .lede{max-width:62ch;margin:20px 0 0;font-size:17px;color:var(--ink);}
+  .lede strong{color:var(--navy);}
+  .chip{display:inline-block;margin-top:20px;font-family:var(--font-mono);font-size:12px;
+    letter-spacing:.05em;color:var(--navy);border:1.5px solid var(--navy);border-radius:3px;
+    padding:6px 12px;}
+
+  /* plates */
+  .plate{padding:clamp(24px,4.5vw,38px) clamp(20px,5vw,40px);border-bottom:1px solid var(--hairline);}
+  .plate:last-of-type{border-bottom:none;}
+  .plate-head{display:flex;align-items:baseline;gap:13px;margin:0 0 20px;
+    padding-bottom:11px;border-bottom:1px solid var(--hairline);}
+  .plate-no{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--navy-2);
+    font-weight:600;flex:none;}
+  .plate-title{font-family:var(--font-display);font-weight:500;font-size:clamp(21px,3.2vw,27px);
+    color:var(--navy);margin:0;line-height:1.05;}
+  .lead-line{margin:0 0 4px;font-size:15.5px;}
+  .lead-line b{color:var(--navy);}
+
+  /* checklist */
+  .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+  .check li{display:flex;gap:14px;padding:13px 4px;border-bottom:1px solid var(--hairline);align-items:flex-start;}
+  .check li:last-child{border-bottom:none;}
+  .box{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin-top:2px;
+    border:1.5px solid var(--navy);border-radius:2px;background:var(--paper);cursor:pointer;
+    transition:background 160ms ease;display:grid;place-items:center;}
+  .box:checked{background:var(--navy);}
+  .box:checked::after{content:"";width:5px;height:9px;border:solid var(--paper);border-width:0 2px 2px 0;
+    transform:rotate(42deg) translateY(-1px);}
+  .box:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px;}
+  .c-body{flex:1;}
+  .c-body b{color:var(--navy);}
+  .box:checked ~ .c-body{opacity:.5;text-decoration:line-through;text-decoration-color:var(--hairline);}
+  .c-body a{color:var(--navy-2);text-decoration:underline;text-underline-offset:2px;}
+  .c-body small{display:block;font-size:13.5px;color:var(--ink);opacity:.8;margin-top:3px;text-decoration:none !important;}
+
+  /* steps */
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px;}
+  .steps li{display:flex;gap:15px;align-items:flex-start;}
+  .steps li::before{counter-increment:s;content:counter(s);font-family:var(--font-mono);font-size:12px;
+    color:var(--navy);border:1px solid var(--navy);border-radius:50%;width:25px;height:25px;
+    display:grid;place-items:center;flex:none;margin-top:1px;font-variant-numeric:tabular-nums;}
+  .steps b{color:var(--navy);}
+
+  /* callout */
+  .callout{border:1px solid var(--navy);border-left-width:4px;background:var(--paper-alt);
+    padding:14px 17px;margin:18px 0 0;font-size:14.5px;}
+  .callout .ctag{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--navy);display:block;margin-bottom:6px;}
+  .callout b{color:var(--navy);}
+
+  /* todo tasks (the two big ones) */
+  .task{border:1px solid var(--hairline);margin-top:16px;background:var(--paper);}
+  .task.primary{border-color:var(--navy);}
+  .t-head{display:flex;align-items:center;gap:12px;padding:12px 17px;border-bottom:1px solid var(--hairline);
+    background:var(--paper-alt);}
+  .t-mark{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.08em;
+    color:var(--paper);background:var(--navy);padding:4px 9px;border-radius:2px;flex:none;}
+  .t-name{font-family:var(--font-display);font-size:19px;color:var(--navy);font-weight:500;line-height:1;}
+  .t-tag{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--navy-2);opacity:.8;}
+  .t-body{padding:15px 17px;font-size:15px;}
+  .t-body p{margin:0 0 11px;}
+  .t-body p:last-child{margin-bottom:0;}
+  .t-eg{font-family:var(--font-mono);font-size:12.5px;color:var(--navy-2);background:var(--paper-alt);
+    border-left:3px solid var(--navy-2);padding:8px 12px;margin:0 0 11px;border-radius:2px;}
+
+  /* want-to-hear list */
+  .hear{list-style:none;margin:14px 0 0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--hairline);
+    border:1px solid var(--hairline);}
+  .hear li{background:var(--paper);padding:14px 16px;}
+  .hear li:last-child{background:var(--paper-alt);}
+  .hear b{color:var(--navy);display:block;font-size:15px;margin-bottom:2px;}
+  .hear span{font-size:13.5px;color:var(--ink);opacity:.82;}
+
+  /* link cta */
+  .fieldlink{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;
+    border:1px dashed var(--navy-2);padding:13px 15px;background:var(--paper-alt);border-radius:3px;}
+  .fl-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2);}
+  .btn{font-family:var(--font-mono);font-size:13px;letter-spacing:.03em;color:var(--paper);
+    background:var(--navy);border:1px solid var(--navy);border-radius:3px;padding:9px 16px;
+    text-decoration:none;cursor:pointer;transition:background 160ms ease;}
+  .btn:hover{background:var(--ink-deep);}
+  .btn.ghost{background:transparent;color:var(--navy);}
+  .todo{font-family:var(--font-mono);font-size:11px;color:var(--navy-2);letter-spacing:.03em;opacity:.85;}
+
+  /* footer */
+  .foot{display:grid;grid-template-columns:2fr 1fr;border-top:1px solid var(--navy);}
+  .foot-cell{padding:18px 22px;}
+  .foot-cell.r{border-left:1px solid var(--hairline);text-align:right;}
+  .signoff{font-family:var(--font-display);font-style:italic;font-size:17px;color:var(--navy);margin:0 0 6px;line-height:1.3;}
+  .by{font-family:var(--font-mono);font-size:12px;color:var(--ink);}
+  .foot .tb-label{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-2);margin-bottom:4px;}
+  .foot a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;font-family:var(--font-mono);font-size:13px;}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px;}
+  @media (max-width:600px){
+    .foot{grid-template-columns:1fr;}
+    .foot-cell.r{text-align:left;border-left:none;border-top:1px solid var(--hairline);}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+
+<div class="wrap">
+  <div class="sheet">
+
+    <div class="progress" aria-hidden="true">
+      <span>Progress</span>
+      <span class="bar"><i id="pbar"></i></span>
+      <span class="pct" id="ppct">0%</span>
+    </div>
+
+    <!-- masthead: real Casona lockup -->
+    <header class="masthead">
+      <svg class="lockup" viewBox="0 0 560 128" role="img" aria-label="Casona">
+        <text x="280" y="92" text-anchor="middle" fill="#213A5C"
+          font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="400" letter-spacing="1">Casona</text>
+        <path d="M120 103 L440 103" stroke="#213A5C" stroke-width="1.6" fill="none"/>
+        <path d="M125 108.5 L136 97.5 M424 108.5 L435 97.5" stroke="#213A5C" stroke-width="2.4" fill="none"/>
+      </svg>
+      <div class="meta">
+        <span>Private Beta</span><span class="dot">·</span>
+        <span>app.casona.ai</span><span class="dot">·</span>
+        <span>~20 min</span>
+      </div>
+    </header>
+
+    <!-- 01 setup -->
+    <section class="plate">
+      <div class="plate-head"><span class="plate-no">01</span><h2 class="plate-title">Before you start</h2></div>
+      <ul class="check">
+        <li>
+          <input type="checkbox" class="box" data-k="s1" aria-label="Use a computer in Chrome">
+          <span class="c-body"><b>Get on a computer, in Chrome.</b>
+            <small>You walk around with the WASD keys and your mouse, so this won't work on a phone. Your phone is just for recording your voice.</small></span>
+        </li>
+        <li>
+          <input type="checkbox" class="box" data-k="s2" aria-label="Set up voice recording">
+          <span class="c-body"><b>Get something that records your voice and turns it into text.</b>
+            <small><a href="https://otter.ai" target="_blank" rel="noopener">Otter.ai</a> is free and works on any phone or in a browser. Or just use your phone's recorder if it does transcripts (iPhone Voice Memos or Google Recorder).</small></span>
+        </li>
+        <li>
+          <input type="checkbox" class="box" data-k="s3" aria-label="Open the notes doc">
+          <span class="c-body"><b>Open the notes doc.</b> You'll paste your notes there at the end, under your name.
+            <div class="fieldlink">
+              <span class="fl-label">Notes doc</span>
+              <a class="btn" id="feedbackBtn" href="#" target="_blank" rel="noopener">Open the doc</a>
+            </div>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 02 getting in -->
+    <section class="plate">
+      <div class="plate-head"><span class="plate-no">02</span><h2 class="plate-title">Getting in</h2></div>
+      <ol class="steps">
+        <li><span>Go to <b><a href="https://app.casona.ai" target="_blank" rel="noopener">app.casona.ai</a></b>.</span></li>
+        <li><span>Type the email I invited you with and hit <b>"Send me a code."</b> If you see a "Sign in with Cloudflare" button, ignore it, that's not the one.</span></li>
+        <li><span>Grab the <b>6-digit code</b> from your email, punch it in, and you're in. No password, no signup.</span></li>
+      </ol>
+    </section>
+
+    <!-- 03 what to do -->
+    <section class="plate">
+      <div class="plate-head"><span class="plate-no">03</span><h2 class="plate-title">What to do</h2></div>
+      <p class="lead-line"><b>The number one thing I need: make a bunch of different houses.</b></p>
+
+      <div class="task primary">
+        <div class="t-head"><span class="t-mark">A</span><span class="t-name">Make a ton of houses</span><span class="t-tag">most important</span></div>
+        <div class="t-body">
+          <p>Type all kinds of stuff and see what it does. Your actual dream home, sure, but also random stuff, giant mansions, tiny apartments, different styles. The more variety you throw at it, the more you're helping me.</p>
+          <p class="t-eg">"modern 3-story with a basement gym" · "cozy cottage" · "big Mediterranean villa" · "small 1-bedroom apartment"</p>
+          <p>Walk around inside each one, top to bottom (there's a minimap if you get lost). Keep talking the whole time: does it feel like a real house? What's good, what's busted, which rooms look fake or empty?</p>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="t-head"><span class="t-mark">B</span><span class="t-name">Change stuff while you're inside</span></div>
+        <div class="t-body">
+          <p>Pick a house and edit it live. Look at a wall or a piece of furniture and change it, swap a color, move something, and watch the price update.</p>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="t-head"><span class="t-mark">C</span><span class="t-name">Try to break it</span></div>
+        <div class="t-body">
+          <p>Throw dumb prompts at it. Empty prompt, absurdly huge house, whatever. Tell me what happens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 done -->
+    <section class="plate">
+      <div class="plate-head"><span class="plate-no">04</span><h2 class="plate-title">When you're done</h2></div>
+      <ol class="steps">
+        <li><span>Stop recording, <b>copy the text</b> of your transcript.</span></li>
+        <li><span>Paste it in the notes doc under your name. Screenshots of anything weird are gold too.</span></li>
+      </ol>
+      <div class="callout">
+        <span class="ctag">if it breaks</span>
+        Just say what you were doing right before, what you expected, and what actually happened. A <b>screenshot</b> helps a lot (Mac: Shift-Cmd-4, Windows: Win-Shift-S).
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="foot">
+      <div class="foot-cell">
+        <span class="by">Thank you. Jack</span>
+      </div>
+      <div class="foot-cell r">
+        <a href="mailto:jack@casona.ai">jack@casona.ai</a>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.box'));
+    var pbar = document.getElementById('pbar'), ppct = document.getElementById('ppct');
+    var KEY = 'casona-beta-progress-v2', saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+    function render(){
+      var done = boxes.filter(function(b){return b.checked;}).length;
+      var pct = boxes.length ? Math.round(done/boxes.length*100) : 0;
+      if(pbar) pbar.style.width = pct + '%';
+      if(ppct) ppct.textContent = pct + '%';
+    }
+    boxes.forEach(function(b){
+      if(saved[b.dataset.k]) b.checked = true;
+      b.addEventListener('change', function(){
+        saved[b.dataset.k] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+        render();
+      });
+    });
+    render();
+
+    // Notes-doc link: paste the URL between the quotes to activate the button.
+    var FEEDBACK_URL = "https://docs.google.com/document/d/1Vb5c_emSj4PLan5RSgznqSmsADPN48mKDjJPRCWc3Zs/edit?tab=t.0";
+    var fb = document.getElementById('feedbackBtn');
+    if(fb){
+      if(FEEDBACK_URL){ fb.href = FEEDBACK_URL; }
+      else { fb.classList.add('ghost'); fb.addEventListener('click', function(e){ e.preventDefault(); }); }
+    }
+  })();
+</script>
